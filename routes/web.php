@@ -22,27 +22,32 @@ Route::middleware([
     config('jetstream.auth_session'),
     'verified',
 ])->group(function () {
-    // Profile
+    // Rutas del Perfil de Usuario
     Route::get('/user/profile', [\Laravel\Jetstream\Http\Controllers\Livewire\UserProfileController::class, 'show'])
         ->name('profile.show');
 
-    // Dashboard - Redirige a /admin/dashboard
+    // Panel de Control (Dashboard) - Redirige a /admin/dashboard
     Route::get('/dashboard', function () {
         return redirect('/admin/dashboard');
     })->name('dashboard');
 
-    // Appointments Routes
+    // Rutas para los Tickets de Soporte
+    Route::get('/tickets', [\App\Http\Controllers\SupportTicketController::class, 'index'])->name('tickets.index');
+    Route::get('/tickets/create', [\App\Http\Controllers\SupportTicketController::class, 'create'])->name('tickets.create');
+    Route::post('/tickets', [\App\Http\Controllers\SupportTicketController::class, 'store'])->name('tickets.store');
+
+    // Rutas para Citas Médicas
     Route::resource('appointments', AppointmentController::class);
     Route::patch('/appointments/{appointment}/status', [AppointmentController::class, 'updateStatus'])
         ->name('appointments.updateStatus');
 
-    // Doctors Edit Routes (solo para doctores autenticados)
+    // Rutas de Edición para Doctores (solo para doctores autenticados)
     Route::middleware('auth')->group(function () {
         Route::get('/doctors/{doctor}/edit', [DoctorController::class, 'edit'])->name('doctors.edit');
         Route::patch('/doctors/{doctor}', [DoctorController::class, 'update'])->name('doctors.update');
     });
 
-    // Admin Routes - Protected by admin middleware
+    // Rutas de Administración - Protegidas por el middleware 'admin'
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', function () {
             return view('admin.dashboard');
