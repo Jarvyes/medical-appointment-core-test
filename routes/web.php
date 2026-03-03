@@ -7,42 +7,49 @@ use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\DoctorController;
 use Illuminate\Support\Facades\Route;
 
-// Ruta raíz: redirige a login si no está autenticado, a /dashboard si lo está
+// Root Route: redirects to login if unauthenticated, to /dashboard if authenticated
 Route::get('/', function () {
     return auth()->check() ? redirect('/dashboard') : redirect('/login');
 })->name('home');
 
-// Rutas públicas (sin autenticación requerida)
+// Public Routes (no authentication required)
 Route::get('/doctors', [DoctorController::class, 'index'])->name('doctors.index');
 Route::get('/doctors/{doctor}', [DoctorController::class, 'show'])->name('doctors.show');
 
-// Rutas protegidas (requieren autenticación)
+// Protected Routes (authentication required)
 Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),
     'verified',
 ])->group(function () {
-    // Profile
+    
+    // User Profile Routes
     Route::get('/user/profile', [\Laravel\Jetstream\Http\Controllers\Livewire\UserProfileController::class, 'show'])
         ->name('profile.show');
 
-    // Dashboard - Redirige a /admin/dashboard
+    // Control Panel (Dashboard) - Redirects to /admin/dashboard
     Route::get('/dashboard', function () {
         return redirect('/admin/dashboard');
     })->name('dashboard');
 
-    // Appointments Routes
+    // Support Ticket Routes
+    Route::get('/tickets', [\App\Http\Controllers\SupportTicketController::class, 'index'])->name('tickets.index');
+    Route::get('/tickets/create', [\App\Http\Controllers\SupportTicketController::class, 'create'])->name('tickets.create');
+    Route::post('/tickets', [\App\Http\Controllers\SupportTicketController::class, 'store'])->name('tickets.store');
+
+    // Medical Appointment Routes
     Route::resource('appointments', AppointmentController::class);
     Route::patch('/appointments/{appointment}/status', [AppointmentController::class, 'updateStatus'])
         ->name('appointments.updateStatus');
 
-    // Doctors Edit Routes (solo para doctores autenticados)
+    // Doctor Edition Routes (only for authenticated doctors)
     Route::middleware('auth')->group(function () {
+        // [Note: Ideally this should also check if the user is a doctor]
         Route::get('/doctors/{doctor}/edit', [DoctorController::class, 'edit'])->name('doctors.edit');
         Route::patch('/doctors/{doctor}', [DoctorController::class, 'update'])->name('doctors.update');
     });
 
-    // Admin Routes - Protected by admin middleware
+    // Administration Routes - Protected by 'admin' middleware
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', function () {
             return view('admin.dashboard');
