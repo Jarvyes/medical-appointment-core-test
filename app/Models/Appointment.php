@@ -9,19 +9,26 @@ class Appointment extends Model
     protected $fillable = [
         'patient_id',
         'doctor_id',
-        'appointment_date',
+        'date',
+        'start_time',
+        'end_time',
         'reason',
         'notes',
         'status',
+        'diagnosis',
+        'treatment',
+        'prescription_medication',
+        'prescription_dose',
+        'prescription_duration',
     ];
 
     protected $casts = [
-        'appointment_date' => 'datetime',
+        'date' => 'date',
     ];
 
     public function patient()
     {
-        return $this->belongsTo(User::class, 'patient_id');
+        return $this->belongsTo(Patient::class);
     }
 
     public function doctor()

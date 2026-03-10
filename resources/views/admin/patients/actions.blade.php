@@ -15,7 +15,8 @@
     @endif
 </div>
 
-@push('js')
+@once
+    @push('js')
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             document.querySelectorAll('.delete-form').forEach(form => {
@@ -69,5 +70,6 @@
                 });
         }
     </script>
-@endpush
+    @endpush
+@endonce
 

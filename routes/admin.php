@@ -16,3 +16,15 @@ Route::resource('users', UserController::class);
 
 //Gestion de pacientes
 Route::resource('patients', PatientsController::class);
+
+use App\Http\Controllers\Admin\AppointmentController;
+//Gestion de citas
+Route::resource('appointments', AppointmentController::class);
+
+Route::get('/doctors/{doctor}/availability', function (\App\Models\Doctor $doctor) {
+    return view('admin.doctors.availability', compact('doctor'));
+})->name('doctors.availability');
+
+Route::get('/calendar', function () {
+    return view('admin.calendar');
+})->name('appointments.calendar');
