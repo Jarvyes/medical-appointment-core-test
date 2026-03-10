@@ -66,5 +66,17 @@ Route::middleware([
 
         // Doctors
         Route::resource('doctors', \App\Http\Controllers\Admin\DoctorController::class);
+
+        Route::get('/doctors/{doctor}/availability', function (\App\Models\Doctor $doctor) {
+            return view('admin.doctors.availability', compact('doctor'));
+        })->name('doctors.availability');
+
+        // Appointments
+        Route::resource('appointments', \App\Http\Controllers\Admin\AppointmentController::class);
+        
+        // Calendar
+        Route::get('/calendar', function () {
+            return view('admin.calendar');
+        })->name('appointments.calendar');
     });
 });

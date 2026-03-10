@@ -25,7 +25,7 @@ class AppServiceProvider extends ServiceProvider
             Model::unsetEventDispatcher();
         }
 
-        // 2. Limpia el cache de Spatie
-        app()['cache']->forget('spatie.permission.cache');
+        // 2. Limpia el cache de Spatie (Removed because it crashes execution time on every request)
+        // app()['cache']->forget('spatie.permission.cache');
     }
 }

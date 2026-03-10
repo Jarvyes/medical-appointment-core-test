@@ -1,4 +1,8 @@
 <div class="flex items-center space-x-2">
+    <x-wire-button href="{{ route('admin.doctors.availability', $doctor->id) }}" green xs title="Horarios">
+        <i class="fa-solid fa-clock"></i>
+    </x-wire-button>
+
     <x-wire-button href="{{ route('admin.doctors.edit', $doctor->id) }}" blue xs>
         <i class="fa-solid fa-pen-to-square"></i>
     </x-wire-button>

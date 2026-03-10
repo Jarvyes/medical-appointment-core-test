@@ -34,6 +34,18 @@
             'active' => request()->routeIs('admin.doctors.*'),
         ],
         [
+            'name' => 'Citas',
+            'icon' => 'fa-solid fa-list-check',
+            'href' => route('admin.appointments.index'),
+            'active' => request()->routeIs('admin.appointments.*'),
+        ],
+        [
+            'name' => 'Calendario',
+            'icon' => 'fa-solid fa-calendar-days',
+            'href' => route('admin.appointments.calendar'),
+            'active' => request()->routeIs('admin.appointments.calendar'),
+        ],
+        [
             'name' => 'Tickets de Soporte',
             'icon' => 'fa-solid fa-headset',
             'href' => route('tickets.index'),
